@@ -3,7 +3,7 @@ import { Cloud, ArrowRightToLine } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
 
 const Login = () => {
-  let { register, handleSubmit, onLoginSubmit, errors, navigate } = useAuth();
+  let { register, handleSubmit, onLoginSubmit, errors, isSubmitting, navigate } = useAuth();
 
   return (
     <div className="min-h-screen bg-[#09070F] relative overflow-hidden flex items-center justify-center px-4">
@@ -36,46 +36,20 @@ const Login = () => {
           </p>
         </div>
 
-        {/* Social Buttons */}
-        <div className="grid grid-cols-2 gap-4 mt-10">
-          <button
-            type="button"
-            className="h-14 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] transition flex items-center justify-center gap-3 text-white font-medium"
-          >
-            <Cloud size={18} />
-            GOOGLE
-          </button>
-
-          <button
-            type="button"
-            className="h-14 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] transition flex items-center justify-center gap-3 text-white font-medium"
-          >
-            {/* <Github size={18} /> */}
-            GITHUB
-          </button>
-        </div>
-
-        {/* Divider */}
-        <div className="flex items-center gap-4 my-8">
-          <div className="h-px flex-1 bg-white/10"></div>
-
-          <span className="text-gray-500 text-sm">or continue with email</span>
-
-          <div className="h-px flex-1 bg-white/10"></div>
-        </div>
-
         {/* Form */}
-        <form onSubmit={handleSubmit(onLoginSubmit)} className="space-y-6">
+        <form onSubmit={handleSubmit(onLoginSubmit)} className="space-y-6 mt-10">
           {/* Email */}
           <div>
             <div className="flex items-center justify-between mb-3">
-              <label className="text-sm font-semibold tracking-wide text-gray-300 uppercase">
+              <label htmlFor="login-email" className="text-sm font-semibold tracking-wide text-gray-300 uppercase">
                 Email Address
               </label>
             </div>
 
             <input
+              id="login-email"
               type="email"
+              autoComplete="username"
               placeholder="name@company.com"
               className="w-full h-14 rounded-xl bg-[#09070F] border border-white/10 px-5 text-white outline-none focus:border-purple-500 placeholder:text-gray-500"
               {...register("email", {
@@ -93,20 +67,16 @@ const Login = () => {
           {/* Password */}
           <div>
             <div className="flex items-center justify-between mb-3">
-              <label className="text-sm font-semibold tracking-wide text-gray-300 uppercase">
+              <label htmlFor="login-password" className="text-sm font-semibold tracking-wide text-gray-300 uppercase">
                 Password
               </label>
 
-              <button
-                type="button"
-                className="text-sm text-purple-300 hover:text-purple-200"
-              >
-                Forgot password?
-              </button>
             </div>
 
             <input
+              id="login-password"
               type="password"
+              autoComplete="current-password"
               placeholder="••••••••"
               className="w-full h-14 rounded-xl bg-[#09070F] border border-white/10 px-5 text-white outline-none focus:border-purple-500 placeholder:text-gray-500"
               {...register("password", {
@@ -121,23 +91,15 @@ const Login = () => {
             )}
           </div>
 
-          {/* Checkbox */}
-          <div className="flex items-center gap-3">
-            <input
-              type="checkbox"
-              className="w-4 h-4 accent-purple-600 rounded"
-              {...register("remember")}
-            />
-
-            <p className="text-gray-400 text-sm">Stay signed in</p>
-          </div>
+          {errors.root && <p role="alert" className="text-red-400">{errors.root.message}</p>}
 
           {/* Button */}
           <button
             type="submit"
-            className="w-full h-14 rounded-xl bg-purple-600 hover:bg-purple-500 transition text-white font-semibold text-lg flex items-center justify-center gap-3"
+            disabled={isSubmitting}
+            className="w-full h-14 rounded-xl bg-purple-600 hover:bg-purple-500 transition text-white font-semibold text-lg flex items-center justify-center gap-3 disabled:opacity-60"
           >
-            Sign In
+            {isSubmitting ? "Signing in..." : "Sign In"}
             <ArrowRightToLine size={20} />
           </button>
         </form>
@@ -146,26 +108,17 @@ const Login = () => {
         <div className="mt-10 border-t border-white/10 pt-8 text-center">
           <p className="text-gray-400">
             Don&apos;t have an account?{" "}
-            <span
+            <button
+              type="button"
               onClick={() => navigate("/register")}
               className="text-purple-300 font-semibold cursor-pointer hover:text-purple-200"
             >
               Sign Up
-            </span>
+            </button>
           </p>
         </div>
       </div>
 
-      {/* Bottom Footer */}
-      <div className="absolute bottom-10 text-center text-gray-500 text-sm">
-        <p>© 2024 Synthetix AI. Enterprise Intelligence Platforms.</p>
-
-        <div className="flex items-center justify-center gap-6 mt-3">
-          <button className="hover:text-gray-300">Privacy Policy</button>
-
-          <button className="hover:text-gray-300">Terms of Service</button>
-        </div>
-      </div>
     </div>
   );
 };

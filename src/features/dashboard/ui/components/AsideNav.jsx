@@ -27,6 +27,7 @@ const AsideNav = () => {
         {navigations.map((route) => {
           return (
             <NavigationTab
+              key={route.path}
               path={route.path}
               Icon={route.icon}
               title={route.title}

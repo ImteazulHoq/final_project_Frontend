@@ -37,5 +37,3 @@ export let updateEmployee = async (empId, data) => {
     console.log("Error in update employee api", error);
   }
 };
-
-getAllEmployees();

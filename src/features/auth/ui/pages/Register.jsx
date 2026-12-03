@@ -191,6 +191,8 @@ const Register = () => {
                 </p>
               </div>
 
+              {errors.root && <p role="alert" className="text-red-400">{errors.root.message}</p>}
+
               {/* Submit */}
               <button
                 type="submit"

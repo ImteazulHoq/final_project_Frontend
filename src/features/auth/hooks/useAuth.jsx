@@ -10,21 +10,27 @@ export let useAuth = () => {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    setError,
+    formState: { errors, isSubmitting },
   } = useForm();
 
-  const onRegisterSubmit = (data) => {
-    console.log(data);
+  const onRegisterSubmit = () => {
+    setError("root", { message: "Self-registration is not available. Please contact your administrator for an account." });
   };
 
-  const onLoginSubmit = (data) => {
-    dispatch(loginEmployee(data));
+  const onLoginSubmit = async ({ email, password }) => {
+    try {
+      await dispatch(loginEmployee({ email, password })).unwrap();
+    } catch (error) {
+      setError("root", { message: typeof error === "string" ? error : "Unable to sign in. Please try again." });
+    }
   };
 
   return {
     register,
     handleSubmit,
     errors,
+    isSubmitting,
     onRegisterSubmit,
     onLoginSubmit,
     navigate,

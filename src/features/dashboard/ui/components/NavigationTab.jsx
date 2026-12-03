@@ -1,4 +1,3 @@
-import { ChartArea } from "lucide-react";
 import React from "react";
 import { NavLink } from "react-router";
 
@@ -13,9 +12,9 @@ const NavigationTab = ({ path, title, Icon }) => {
         }`
       }
       to={path}
-      end="/"
+      end={path === "/home"}
     >
-      <ChartArea size={23} />
+      {Icon}
       {title}
     </NavLink>
   );
